@@ -1,4 +1,6 @@
 :root {
+  /* 页面自带深色配色，声明后安卓「自动深色」不会反色浅色牌面 */
+  color-scheme: dark;
   --felt-1: #0d4433;
   --felt-2: #072319;
   --gold: #f0c46a;
@@ -8,6 +10,13 @@
   --red: #d9403a;
   --card-bg: #fdfdfb;
   --radius: 12px;
+}
+
+/* 部分安卓浏览器只有在检测到 prefers-color-scheme 用法时才认可页面已适配深色 */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+  html,
+  body { background-color: #05130e; color: var(--ink); }
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
